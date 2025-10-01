@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Casamiento</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+  <header>
+    <h1>💍 Franco & Marina</h1>
+    <h2>🤍 Alejandro & Natalia</h2>
+    <p>¡Nos casamos el 14 de febrero de 2026 y queremos que nos acompañes!</p>
+  </header>
+
+  <!-- Galería Franco & Marina -->
+  <section class="galeria-container">
+    <h3>Franco & Marina</h3>
+    <div class="galeria" id="galeria1">
+      <!-- FOTO 1 Franco & Marina -->
+      <div class="slide fade"><img src="./fotos/foto1.jpg.jpeg" alt="Franco y Marina 1"></div>
+      <!-- FOTO 2 Franco & Marina -->
+      <div class="slide fade"><img src="./fotos/foto2.jpg.jpeg" alt="Franco y Marina 2"></div>
+      <!-- FOTO 3 Franco & Marina -->
+      <div class="slide fade"><img src="./fotos/foto3.jpg.jpeg" alt="Franco y Marina 3"></div>
+      <div class="slide fade"><img src="./fotos/foto4.jpg.jpeg" alt="Franco y Marina 3"></div>
+      <div class="slide fade"><img src="./fotos/foto5.jpeg.jpeg" alt="Franco y Marina 3"></div>
+    </div>
+  </section>
+
+  <!-- Galería Alejandro & Natalia -->
+  <section class="galeria-container">
+    <h3>Alejandro & Natalia</h3>
+    <div class="galeria" id="galeria2">
+      <!-- FOTO 1 Alejandro & Natalia -->
+      <div class="slide fade"><img src="./fotos/nati1.jpg.jpeg" alt="Alejandro y Natalia 1"></div>
+      <!-- FOTO 2 Alejandro & Natalia -->
+      <div class="slide fade"><img src="./fotos/nati2.jpg.jpeg" alt="Alejandro y Natalia 2"></div>
+      <!-- FOTO 3 Alejandro & Natalia -->
+      <div class="slide fade"><img src="./fotos/nati3.jpg.jpeg" alt="Alejandro y Natalia 3"></div>
+      <div class="slide fade"><img src="./fotos/nati4.jpg.jpeg" alt="Alejandro y Natalia 3"></div>
+    </div>
+  </section>
+
+  <!-- Cuenta regresiva -->
+  <div class="countdown" id="countdown">Faltan 00 días 00:00:00</div>
+
+  <div class="info">
+    <section>
+      <h2>📅 Fecha y Hora</h2>
+      <p>Sábado 14 de febrero de 2026, 21:00</p>
+    </section>
+    <section>
+      <h2>📍 Lugar</h2>
+      <p>Salón Finca de Oficiales, Ruta 12 , Ciudad de Garupá</p>
+      <p><a href="https://maps.app.goo.gl/J7X3FCgPTVCwwLs16" target="_blank">Ver en mapa</a></p>
+    </section>
+    <section>
+      <h2>🎉 Itinerario</h2>
+      <ul>
+        <li>17:00 — Ceremonia</li>
+        <li>18:30 — Cocktail / Fotos</li>
+        <li>20:00 — Cena & baile</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Botón RSVP Google Form -->
+  <div class="rsvp">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeuh6hpMtAp8b2TMhNPNKyc08flkvvownF7EsvqQ6XBb1WYrA/viewform?usp=header" target="_blank">
+      <button>Confirmar asistencia</button>
+    </a>
+  </div>
+
+  <footer>
+    Dress code: Formal <br>
+    Para dudas o consultas: +3764862366
+  </footer>
+
+  <script>
+    // Carrusel automático (separado para ambas galerías)
+    function iniciarCarrusel(id) {
+      let indice = 0;
+      const slides = document.querySelectorAll(`#${id} .slide`);
+      function mostrarSlides() {
+        slides.forEach(s => s.style.display = "none");
+        indice = (indice + 1 > slides.length) ? 1 : indice + 1;
+        slides[indice - 1].style.display = "block";
+        setTimeout(mostrarSlides, 3000);
+      }
+      mostrarSlides();
+    }
+
+    iniciarCarrusel("galeria1");
+    iniciarCarrusel("galeria2");
+
+    // Cuenta regresiva
+    const fechaObjetivo = new Date("2026-02-14T21:00:00");
+    const elCountdown = document.getElementById("countdown");
+
+    function actualizarCountdown() {
+      const ahora = new Date();
+      const diff = fechaObjetivo - ahora;
+      if (diff <= 0) {
+        elCountdown.innerText = "¡Ya es el gran día!";
+        clearInterval(intervalo);
+        return;
+      }
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+      elCountdown.innerText = `Faltan ${dias} días ${horas.toString().padStart(2,"0")}:${minutos.toString().padStart(2,"0")}:${segundos.toString().padStart(2,"0")}`;
+    }
+
+    const intervalo = setInterval(actualizarCountdown, 1000);
+    actualizarCountdown();
+  </script>
+
+</body>
+</html>
+
+
